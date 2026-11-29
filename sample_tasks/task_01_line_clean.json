@@ -1,0 +1,116 @@
+{
+  "task_id": "task_line_graph_42",
+  "figure_image_path": "C:\\Users\\manas\\.gemini\\antigravity\\scratch\\revisai\\sample_tasks\\task_01_line_clean.png",
+  "figure_type": "line_graph",
+  "dataset_config": {
+    "title": "Model Accuracy Convergence on Scientific Reasoning",
+    "seed": 42,
+    "metadata": {
+      "final_accuracies": {
+        "ResNet-50": 86.47418971809093,
+        "ViT-B/16": 88.58848254072402,
+        "Swin-Base": 91.62397979399968,
+        "RevisNet (Ours)": 94.91503667965603
+      },
+      "fastest_converger": "RevisNet (Ours)",
+      "epochs_total": 50
+    }
+  },
+  "perturbation_metadata": {
+    "defect_type": "none",
+    "severity": 0.0
+  },
+  "evaluation_questions": [
+    {
+      "id": "q_num_1891e3",
+      "category": "numerical_extraction",
+      "question": "What is the final Top-1 Accuracy percentage reached by ResNet-50 at the final training epoch?",
+      "target_metric": "value_lookup",
+      "expected_answer_type": "float",
+      "tolerance_pct": 1.0,
+      "ground_truth_target": {
+        "series": "ResNet-50",
+        "value": 86.47418971809093
+      }
+    },
+    {
+      "id": "q_trend_2d47bd",
+      "category": "trend_reasoning",
+      "question": "Which architecture achieves the fastest convergence rate in the initial 15 epochs?",
+      "target_metric": "trend_comparison",
+      "expected_answer_type": "string",
+      "ground_truth_target": {
+        "answer": "RevisNet (Ours)"
+      }
+    },
+    {
+      "id": "q_legend_72ceca",
+      "category": "legend_interpretation",
+      "question": "How many distinct model curves are represented and labelled in the plot legend?",
+      "target_metric": "legend_count",
+      "expected_answer_type": "int",
+      "ground_truth_target": {
+        "count": 4
+      }
+    },
+    {
+      "id": "q_defect_f731fd",
+      "category": "defect_auditing",
+      "question": "Audit this scientific figure for visual presentation defects. Are the axes, contrast, and labels compliant with standard academic publication criteria?",
+      "target_metric": "visual_integrity_audit",
+      "expected_answer_type": "string",
+      "ground_truth_target": {
+        "has_defect": false,
+        "defect_type": "none",
+        "description": "Standard publication-grade compliant figure with non-truncated axes and clear typography."
+      }
+    }
+  ],
+  "ground_truth": [
+    {
+      "question_id": "q_num_1891e3",
+      "category": "numerical_extraction",
+      "reference_answer": 86.47,
+      "answer_type": "numerical",
+      "acceptable_range": [
+        85.61,
+        87.34
+      ],
+      "source_tensor_provenance": "NumPy array dataset generation directly mapped to coordinate scale."
+    },
+    {
+      "question_id": "q_trend_2d47bd",
+      "category": "trend_reasoning",
+      "reference_answer": "RevisNet (Ours)",
+      "answer_type": "categorical_trend",
+      "acceptable_synonyms": [
+        "revisnet (ours)",
+        "RevisNet(Ours)"
+      ],
+      "source_tensor_provenance": "Exponential parameter rate lambda_i computed directly during curve synthesis."
+    },
+    {
+      "question_id": "q_legend_72ceca",
+      "category": "legend_interpretation",
+      "reference_answer": 4,
+      "answer_type": "integer_count",
+      "source_tensor_provenance": "Figure legend series keys registration."
+    },
+    {
+      "question_id": "q_defect_f731fd",
+      "category": "defect_auditing",
+      "reference_answer": {
+        "has_defect": false,
+        "defect_type": "none",
+        "description": "Standard publication-grade compliant figure with non-truncated axes and clear typography."
+      },
+      "answer_type": "defect_classification",
+      "source_tensor_provenance": "FigurePerturbationEngine deterministic transformation log."
+    }
+  ],
+  "verification_protocol": {
+    "verified_independently": true,
+    "evaluator_bias_free": true,
+    "verification_method": "Deterministic Python tensor computation"
+  }
+}
