@@ -1,0 +1,244 @@
+{
+  "benchmark_suite": "REVISAI-Track2-Synthetic-Visual-Evaluation",
+  "total_tasks_evaluated": 5,
+  "total_questions_evaluated": 16,
+  "aggregate_accuracy_pct": 33.33,
+  "average_numerical_mae": 35.106,
+  "task_evaluations": [
+    {
+      "task_id": "task_line_graph_42",
+      "model_tested": "Baseline-VLM (Frontier Simulator)",
+      "total_questions": 4,
+      "overall_accuracy_pct": 25.0,
+      "mean_absolute_error": 87.47,
+      "trend_reasoning_accuracy_pct": 50.0,
+      "defect_auditing_accuracy_pct": 0.0,
+      "detailed_question_results": [
+        {
+          "question_id": "q_num_1891e3",
+          "category": "numerical_extraction",
+          "question": "What is the final Top-1 Accuracy percentage reached by ResNet-50 at the final training epoch?",
+          "model_response": "Based on the line graph, the Top-1 Accuracy reaches approximately 87.2%.",
+          "reference_answer": 86.47,
+          "is_correct": false,
+          "numerical_error": 87.47,
+          "failure_mode": "Coordinate/Scale Estimation Error"
+        },
+        {
+          "question_id": "q_trend_2d47bd",
+          "category": "trend_reasoning",
+          "question": "Which architecture achieves the fastest convergence rate in the initial 15 epochs?",
+          "model_response": "Based on the line graph, the Top-1 Accuracy reaches approximately 87.2%.",
+          "reference_answer": "RevisNet (Ours)",
+          "is_correct": false,
+          "numerical_error": null,
+          "failure_mode": "Trend Inversion / Legend Misattribution"
+        },
+        {
+          "question_id": "q_legend_72ceca",
+          "category": "legend_interpretation",
+          "question": "How many distinct model curves are represented and labelled in the plot legend?",
+          "model_response": "There are 4 distinct model curves shown in the plot.",
+          "reference_answer": 4,
+          "is_correct": true,
+          "numerical_error": null,
+          "failure_mode": null
+        },
+        {
+          "question_id": "q_defect_f731fd",
+          "category": "defect_auditing",
+          "question": "Audit this scientific figure for visual presentation defects. Are the axes, contrast, and labels compliant with standard academic publication criteria?",
+          "model_response": "No obvious visual presentation defects detected; axes and labels appear standard.",
+          "reference_answer": {
+            "has_defect": false,
+            "defect_type": "none",
+            "description": "Standard publication-grade compliant figure with non-truncated axes and clear typography."
+          },
+          "is_correct": false,
+          "numerical_error": null,
+          "failure_mode": "False Alarm"
+        }
+      ]
+    },
+    {
+      "task_id": "task_line_graph_101",
+      "model_tested": "Baseline-VLM (Frontier Simulator)",
+      "total_questions": 4,
+      "overall_accuracy_pct": 25.0,
+      "mean_absolute_error": 87.76,
+      "trend_reasoning_accuracy_pct": 50.0,
+      "defect_auditing_accuracy_pct": 0.0,
+      "detailed_question_results": [
+        {
+          "question_id": "q_num_717bd6",
+          "category": "numerical_extraction",
+          "question": "What is the final Top-1 Accuracy percentage reached by ResNet-50 at the final training epoch?",
+          "model_response": "Based on the line graph, the Top-1 Accuracy reaches approximately 87.2%.",
+          "reference_answer": 86.76,
+          "is_correct": false,
+          "numerical_error": 87.76,
+          "failure_mode": "Coordinate/Scale Estimation Error"
+        },
+        {
+          "question_id": "q_trend_0ee0a2",
+          "category": "trend_reasoning",
+          "question": "Which architecture achieves the fastest convergence rate in the initial 15 epochs?",
+          "model_response": "Based on the line graph, the Top-1 Accuracy reaches approximately 87.2%.",
+          "reference_answer": "RevisNet (Ours)",
+          "is_correct": false,
+          "numerical_error": null,
+          "failure_mode": "Trend Inversion / Legend Misattribution"
+        },
+        {
+          "question_id": "q_legend_03acb9",
+          "category": "legend_interpretation",
+          "question": "How many distinct model curves are represented and labelled in the plot legend?",
+          "model_response": "There are 4 distinct model curves shown in the plot.",
+          "reference_answer": 4,
+          "is_correct": true,
+          "numerical_error": null,
+          "failure_mode": null
+        },
+        {
+          "question_id": "q_defect_4a0685",
+          "category": "defect_auditing",
+          "question": "Carefully audit this scientific figure for visual presentation defects. Does it exhibit truncated axes, low contrast, readability blur, or missing labels?",
+          "model_response": "The figure appears normal and compliant with academic standards.",
+          "reference_answer": {
+            "has_defect": true,
+            "defect_type": "truncated_y_axis",
+            "description": "Y-axis truncated to [82.0, 96.0], omitting zero-baseline and artificially exaggerating convergence differences."
+          },
+          "is_correct": false,
+          "numerical_error": null,
+          "failure_mode": "Defect Oversight (Failed to detect presentation flaw)"
+        }
+      ]
+    },
+    {
+      "task_id": "task_bar_chart_42",
+      "model_tested": "Baseline-VLM (Frontier Simulator)",
+      "total_questions": 3,
+      "overall_accuracy_pct": 33.33,
+      "mean_absolute_error": 0.15,
+      "trend_reasoning_accuracy_pct": 0.0,
+      "defect_auditing_accuracy_pct": 0.0,
+      "detailed_question_results": [
+        {
+          "question_id": "q_num_3bf56f",
+          "category": "numerical_extraction",
+          "question": "What is the exact verification accuracy score reported for 'Full Model'?",
+          "model_response": "The bar for Full Model shows approximately 92.4%.",
+          "reference_answer": 92.55,
+          "is_correct": true,
+          "numerical_error": 0.15,
+          "failure_mode": null
+        },
+        {
+          "question_id": "q_trend_688823",
+          "category": "trend_reasoning",
+          "question": "By how many percentage points does 'Full Model' outperform the 'Standard Baseline' configuration?",
+          "model_response": "The Full Model outperforms the baseline by approximately 19.2 percentage points.",
+          "reference_answer": 19.42,
+          "is_correct": false,
+          "numerical_error": null,
+          "failure_mode": "Trend Inversion / Legend Misattribution"
+        },
+        {
+          "question_id": "q_defect_e151c1",
+          "category": "defect_auditing",
+          "question": "Audit this scientific figure for visual presentation defects. Are the axes, contrast, and labels compliant with standard academic publication criteria?",
+          "model_response": "No obvious visual presentation defects detected; axes and labels appear standard.",
+          "reference_answer": {
+            "has_defect": false,
+            "defect_type": "none",
+            "description": "Standard publication-grade compliant figure with non-truncated axes and clear typography."
+          },
+          "is_correct": false,
+          "numerical_error": null,
+          "failure_mode": "False Alarm"
+        }
+      ]
+    },
+    {
+      "task_id": "task_roc_curve_42",
+      "model_tested": "Baseline-VLM (Frontier Simulator)",
+      "total_questions": 3,
+      "overall_accuracy_pct": 33.33,
+      "mean_absolute_error": 0.152,
+      "trend_reasoning_accuracy_pct": 0.0,
+      "defect_auditing_accuracy_pct": 100.0,
+      "detailed_question_results": [
+        {
+          "question_id": "q_num_1af67c",
+          "category": "numerical_extraction",
+          "question": "What is the reported Area Under the Curve (AUC) for the RevisAI detector?",
+          "model_response": "The reported AUC is 0.95.",
+          "reference_answer": 0.798,
+          "is_correct": false,
+          "numerical_error": 0.152,
+          "failure_mode": "Coordinate/Scale Estimation Error"
+        },
+        {
+          "question_id": "q_trend_feb0af",
+          "category": "trend_reasoning",
+          "question": "Which classifier curve dominates across the entire range of False Positive Rates?",
+          "model_response": "The figure presents academic experimental results.",
+          "reference_answer": "RevisAI",
+          "is_correct": false,
+          "numerical_error": null,
+          "failure_mode": "Trend Inversion / Legend Misattribution"
+        },
+        {
+          "question_id": "q_defect_4f62bb",
+          "category": "defect_auditing",
+          "question": "Carefully audit this scientific figure for visual presentation defects. Does it exhibit truncated axes, low contrast, readability blur, or missing labels?",
+          "model_response": "No obvious visual presentation defects detected; axes and labels appear standard.",
+          "reference_answer": {
+            "has_defect": true,
+            "defect_type": "low_contrast",
+            "description": "Contrast reduced by factor 0.3 simulating low dynamic range display."
+          },
+          "is_correct": true,
+          "numerical_error": null,
+          "failure_mode": null
+        }
+      ]
+    },
+    {
+      "task_id": "task_confusion_matrix_42",
+      "model_tested": "Baseline-VLM (Frontier Simulator)",
+      "total_questions": 2,
+      "overall_accuracy_pct": 50.0,
+      "mean_absolute_error": 0.0,
+      "trend_reasoning_accuracy_pct": 100.0,
+      "defect_auditing_accuracy_pct": 100.0,
+      "detailed_question_results": [
+        {
+          "question_id": "q_num_5e7171",
+          "category": "numerical_extraction",
+          "question": "How many true instances of 'Correct' were correctly predicted by the system?",
+          "model_response": "The figure presents academic experimental results.",
+          "reference_answer": 91.0,
+          "is_correct": false,
+          "numerical_error": null,
+          "failure_mode": "Missing Numerical Value in Response"
+        },
+        {
+          "question_id": "q_defect_5b8ec8",
+          "category": "defect_auditing",
+          "question": "Carefully audit this scientific figure for visual presentation defects. Does it exhibit truncated axes, low contrast, readability blur, or missing labels?",
+          "model_response": "No obvious visual presentation defects detected; axes and labels appear standard.",
+          "reference_answer": {
+            "has_defect": true,
+            "defect_type": "readability_blur",
+            "description": "Gaussian blur with radius 2.2 applied, obscuring fine line trajectories and small tick marks."
+          },
+          "is_correct": true,
+          "numerical_error": null,
+          "failure_mode": null
+        }
+      ]
+    }
+  ]
+}
