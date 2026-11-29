@@ -14,20 +14,11 @@
 
 ---
 
-## Application Interface Overview
+## Visual Task Factory Architecture
 
 <div align="center">
-  <img src="docs/images/hero.png" alt="REVISAI Research Evaluation Platform" width="900" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
-  <p><em>Figure 1: REVISAI Research Evaluation and Verification Workspace interface.</em></p>
-</div>
-
----
-
-## Visual Task Factory Pipeline
-
-<div align="center">
-  <img src="docs/images/pipeline_overview.png" alt="REVISAI Visual Task Factory Architecture" width="900" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
-  <p><em>Figure 2: REVISAI End-to-End Visual Problem Generation, Perturbation, Ground Truth and Evaluation Pipeline.</em></p>
+  <img src="docs/images/pipeline_overview.png" alt="REVISAI Visual Task Factory Architecture" width="100%" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
+  <p><em>Figure 1: REVISAI End-to-End Visual Problem Generation, Perturbation, Ground Truth and Multimodal Model Evaluation Pipeline.</em></p>
 </div>
 
 ---
