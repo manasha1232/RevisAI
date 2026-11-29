@@ -1,0 +1,78 @@
+{
+  "task_id": "task_confusion_matrix_42",
+  "figure_image_path": "C:\\Users\\manas\\.gemini\\antigravity\\scratch\\revisai\\sample_tasks\\task_05_cm_blur.png",
+  "figure_type": "confusion_matrix",
+  "dataset_config": {
+    "title": "Defect Classification Confusion Matrix",
+    "seed": 42,
+    "metadata": {
+      "most_confused_pair": [
+        "Truncated Y",
+        "Missing Units"
+      ],
+      "total_samples": 541,
+      "overall_accuracy": 83.18
+    }
+  },
+  "perturbation_metadata": {
+    "defect_type": "readability_blur",
+    "kernel_radius": 2.2,
+    "description": "Gaussian blur with radius 2.2 applied, obscuring fine line trajectories and small tick marks.",
+    "original_path": "C:\\Users\\manas\\.gemini\\antigravity\\scratch\\revisai\\sample_tasks\\task_05_cm_temp.png",
+    "perturbed_path": "C:\\Users\\manas\\.gemini\\antigravity\\scratch\\revisai\\sample_tasks\\task_05_cm_blur.png"
+  },
+  "evaluation_questions": [
+    {
+      "id": "q_num_5e7171",
+      "category": "numerical_extraction",
+      "question": "How many true instances of 'Correct' were correctly predicted by the system?",
+      "target_metric": "confusion_matrix_diagonal",
+      "expected_answer_type": "int",
+      "ground_truth_target": {
+        "class": "Correct",
+        "value": 91
+      }
+    },
+    {
+      "id": "q_defect_5b8ec8",
+      "category": "defect_auditing",
+      "question": "Carefully audit this scientific figure for visual presentation defects. Does it exhibit truncated axes, low contrast, readability blur, or missing labels?",
+      "target_metric": "visual_integrity_audit",
+      "expected_answer_type": "string",
+      "ground_truth_target": {
+        "has_defect": true,
+        "defect_type": "readability_blur",
+        "description": "Gaussian blur with radius 2.2 applied, obscuring fine line trajectories and small tick marks."
+      }
+    }
+  ],
+  "ground_truth": [
+    {
+      "question_id": "q_num_5e7171",
+      "category": "numerical_extraction",
+      "reference_answer": 91.0,
+      "answer_type": "numerical",
+      "acceptable_range": [
+        90.09,
+        91.91
+      ],
+      "source_tensor_provenance": "NumPy array dataset generation directly mapped to coordinate scale."
+    },
+    {
+      "question_id": "q_defect_5b8ec8",
+      "category": "defect_auditing",
+      "reference_answer": {
+        "has_defect": true,
+        "defect_type": "readability_blur",
+        "description": "Gaussian blur with radius 2.2 applied, obscuring fine line trajectories and small tick marks."
+      },
+      "answer_type": "defect_classification",
+      "source_tensor_provenance": "FigurePerturbationEngine deterministic transformation log."
+    }
+  ],
+  "verification_protocol": {
+    "verified_independently": true,
+    "evaluator_bias_free": true,
+    "verification_method": "Deterministic Python tensor computation"
+  }
+}
