@@ -1,0 +1,96 @@
+{
+  "task_id": "task_bar_chart_42",
+  "figure_image_path": "C:\\Users\\manas\\.gemini\\antigravity\\scratch\\revisai\\sample_tasks\\task_03_bar_ablation.png",
+  "figure_type": "bar_chart",
+  "dataset_config": {
+    "title": "Ablation Study: Component Impact on Reasoning Accuracy",
+    "seed": 42,
+    "metadata": {
+      "best_component": "Full Model",
+      "worst_component": "Standard Baseline",
+      "ablation_drop_causal": 5.79,
+      "full_delta": 19.42
+    }
+  },
+  "perturbation_metadata": {
+    "defect_type": "none",
+    "severity": 0.0
+  },
+  "evaluation_questions": [
+    {
+      "id": "q_num_3bf56f",
+      "category": "numerical_extraction",
+      "question": "What is the exact verification accuracy score reported for 'Full Model'?",
+      "target_metric": "bar_height_lookup",
+      "expected_answer_type": "float",
+      "tolerance_pct": 0.5,
+      "ground_truth_target": {
+        "category": "Full Model",
+        "value": 92.55
+      }
+    },
+    {
+      "id": "q_trend_688823",
+      "category": "trend_reasoning",
+      "question": "By how many percentage points does 'Full Model' outperform the 'Standard Baseline' configuration?",
+      "target_metric": "ablation_delta",
+      "expected_answer_type": "float",
+      "tolerance_pct": 0.5,
+      "ground_truth_target": {
+        "delta": 19.42
+      }
+    },
+    {
+      "id": "q_defect_e151c1",
+      "category": "defect_auditing",
+      "question": "Audit this scientific figure for visual presentation defects. Are the axes, contrast, and labels compliant with standard academic publication criteria?",
+      "target_metric": "visual_integrity_audit",
+      "expected_answer_type": "string",
+      "ground_truth_target": {
+        "has_defect": false,
+        "defect_type": "none",
+        "description": "Standard publication-grade compliant figure with non-truncated axes and clear typography."
+      }
+    }
+  ],
+  "ground_truth": [
+    {
+      "question_id": "q_num_3bf56f",
+      "category": "numerical_extraction",
+      "reference_answer": 92.55,
+      "answer_type": "numerical",
+      "acceptable_range": [
+        92.09,
+        93.01
+      ],
+      "source_tensor_provenance": "NumPy array dataset generation directly mapped to coordinate scale."
+    },
+    {
+      "question_id": "q_trend_688823",
+      "category": "trend_reasoning",
+      "reference_answer": 19.42,
+      "answer_type": "numerical",
+      "acceptable_range": [
+        18.92,
+        19.92
+      ],
+      "source_tensor_provenance": "Discrete delta between top configuration and baseline row vector."
+    },
+    {
+      "question_id": "q_defect_e151c1",
+      "category": "defect_auditing",
+      "reference_answer": {
+        "has_defect": false,
+        "defect_type": "none",
+        "description": "Standard publication-grade compliant figure with non-truncated axes and clear typography."
+      },
+      "answer_type": "defect_classification",
+      "source_tensor_provenance": "FigurePerturbationEngine deterministic transformation log."
+    }
+  ],
+  "verification_protocol": {
+    "verified_independently": true,
+    "evaluator_bias_free": true,
+    "verification_method": "Deterministic Python tensor computation"
+  }
+}
