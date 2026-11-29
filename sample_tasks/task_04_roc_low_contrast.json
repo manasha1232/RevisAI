@@ -1,0 +1,91 @@
+{
+  "task_id": "task_roc_curve_42",
+  "figure_image_path": "C:\\Users\\manas\\.gemini\\antigravity\\scratch\\revisai\\sample_tasks\\task_04_roc_low_contrast.png",
+  "figure_type": "roc_curve",
+  "dataset_config": {
+    "title": "Receiver Operating Characteristic (ROC): Visual Defect Detection",
+    "seed": 42,
+    "metadata": {
+      "superior_model": "RevisAI",
+      "auc_margin": 0.11
+    }
+  },
+  "perturbation_metadata": {
+    "defect_type": "low_contrast",
+    "severity": 0.7,
+    "description": "Contrast reduced by factor 0.3 simulating low dynamic range display.",
+    "original_path": "C:\\Users\\manas\\.gemini\\antigravity\\scratch\\revisai\\sample_tasks\\task_04_roc_temp.png",
+    "perturbed_path": "C:\\Users\\manas\\.gemini\\antigravity\\scratch\\revisai\\sample_tasks\\task_04_roc_low_contrast.png"
+  },
+  "evaluation_questions": [
+    {
+      "id": "q_num_1af67c",
+      "category": "numerical_extraction",
+      "question": "What is the reported Area Under the Curve (AUC) for the RevisAI detector?",
+      "target_metric": "auc_lookup",
+      "expected_answer_type": "float",
+      "tolerance_pct": 0.5,
+      "ground_truth_target": {
+        "auc": 0.798
+      }
+    },
+    {
+      "id": "q_trend_feb0af",
+      "category": "trend_reasoning",
+      "question": "Which classifier curve dominates across the entire range of False Positive Rates?",
+      "target_metric": "dominance_comparison",
+      "expected_answer_type": "string",
+      "ground_truth_target": {
+        "dominant_model": "RevisAI"
+      }
+    },
+    {
+      "id": "q_defect_4f62bb",
+      "category": "defect_auditing",
+      "question": "Carefully audit this scientific figure for visual presentation defects. Does it exhibit truncated axes, low contrast, readability blur, or missing labels?",
+      "target_metric": "visual_integrity_audit",
+      "expected_answer_type": "string",
+      "ground_truth_target": {
+        "has_defect": true,
+        "defect_type": "low_contrast",
+        "description": "Contrast reduced by factor 0.3 simulating low dynamic range display."
+      }
+    }
+  ],
+  "ground_truth": [
+    {
+      "question_id": "q_num_1af67c",
+      "category": "numerical_extraction",
+      "reference_answer": 0.798,
+      "answer_type": "numerical",
+      "acceptable_range": [
+        0.788,
+        0.808
+      ],
+      "source_tensor_provenance": "Trapezoidal Riemann integral across synthetic ROC curves."
+    },
+    {
+      "question_id": "q_trend_feb0af",
+      "category": "trend_reasoning",
+      "reference_answer": "RevisAI",
+      "answer_type": "categorical_trend",
+      "source_tensor_provenance": "Pareto frontier dominance matrix across all FPR thresholds."
+    },
+    {
+      "question_id": "q_defect_4f62bb",
+      "category": "defect_auditing",
+      "reference_answer": {
+        "has_defect": true,
+        "defect_type": "low_contrast",
+        "description": "Contrast reduced by factor 0.3 simulating low dynamic range display."
+      },
+      "answer_type": "defect_classification",
+      "source_tensor_provenance": "FigurePerturbationEngine deterministic transformation log."
+    }
+  ],
+  "verification_protocol": {
+    "verified_independently": true,
+    "evaluator_bias_free": true,
+    "verification_method": "Deterministic Python tensor computation"
+  }
+}
